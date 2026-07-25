@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arun Kumar — Electrical Engineering | Embedded Systems | AI Automation</title>
+<!--
+  HOW TO PERSONALIZE THIS FILE
+  =============================
+  Search for the word REPLACE to find every spot you should edit:
+  - Your photo (optional): search "photo-placeholder"
+  - Email / phone / GitHub / LinkedIn: search "REPLACE-CONTACT"
+  - Add a new project: copy a ".module-card" block in the Projects section
+  - Add a new skill: copy a ".tag" block in the Skills section
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a1628;
+    --panel:#0e1e34;
+    --panel-2:#0b1a2e;
+    --ink:#e8f1f5;
+    --ink-dim:#8fa3b8;
+    --trace:#4fd1c5;
+    --trace-dim:#2a5f5a;
+    --led:#ffaa33;
+    --led-green:#6ee7a8;
+    --led-gray:#455872;
+    --line:rgba(232,241,245,0.14);
+    --grid:rgba(79,209,197,0.05);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    margin:0;
+    background-color:var(--bg);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size:36px 36px;
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.6;
+  }
+
+  a{color:var(--trace);}
+
+  :focus-visible{
+    outline:2px solid var(--trace);
+    outline-offset:3px;
+  }
+
+  .mono{font-family:'IBM Plex Mono', monospace;}
+
+  .wrap{
+    max-width:960px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(10,22,40,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding-top:14px;
+    padding-bottom:14px;
+  }
+  .nav-brand{
+    font-family:'Space Mono', monospace;
+    font-size:14px;
+    letter-spacing:0.08em;
+    color:var(--ink);
+    text-decoration:none;
+  }
+  .nav-brand span{color:var(--trace);}
+  .nav-links{
+    display:flex;
+    gap:22px;
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  .nav-links a{
+    color:var(--ink-dim);
+    text-decoration:none;
+    font-size:13px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    font-family:'IBM Plex Mono', monospace;
+  }
+  .nav-links a:hover{color:var(--trace);}
+  @media (max-width:640px){
+    .nav-links{display:none;}
+  }
+
+  /* ---------- SECTION LABEL (circuit-node style) ---------- */
+  .section-label{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:28px;
+  }
+  .section-label .node{
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:var(--bg);
+    border:2px solid var(--trace);
+    flex-shrink:0;
+  }
+  .section-label .rule{
+    flex:1;
+    height:1px;
+    background:linear-gradient(90deg, var(--trace-dim), transparent);
+  }
+  .section-label h2{
+    font-family:'Space Mono', monospace;
+    font-size:13px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--trace);
+    margin:0;
+    white-space:nowrap;
+  }
+  .section-label .idx{
+    color:var(--ink-dim);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+  }
+
+  section{
+    padding:64px 0;
+  }
+  section + section{
+    border-top:1px dashed var(--line);
+  }
+
+  /* ---------- HERO / TITLE BLOCK ---------- */
+  .hero{
+    padding-top:56px;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--trace);
+    margin-bottom:14px;
+  }
+  .hero h1{
+    font-family:'Space Mono', monospace;
+    font-size:clamp(34px, 6vw, 56px);
+    line-height:1.08;
+    margin:0 0 18px 0;
+    letter-spacing:0.01em;
+  }
+  .hero .tagline{
+    color:var(--ink-dim);
+    font-size:17px;
+    max-width:56ch;
+    margin:0 0 40px 0;
+  }
+
+  .titleblock{
+    border:1px solid var(--line);
+    background:var(--panel);
+    position:relative;
+  }
+  .titleblock::before{
+    content:"";
+    position:absolute;
+    top:8px; left:8px; right:8px; bottom:8px;
+    border:1px solid var(--trace-dim);
+    pointer-events:none;
+  }
+  .titleblock-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+  }
+  @media (max-width:640px){
+    .titleblock-grid{grid-template-columns:repeat(2, 1fr);}
+  }
+  .tb-field{
+    padding:16px 18px;
+    border-right:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .tb-field:nth-child(4n){border-right:none;}
+  @media (max-width:640px){
+    .tb-field:nth-child(2n){border-right:none;}
+    .tb-field:nth-child(4n){border-right:1px solid var(--line);}
+    .tb-field:nth-child(2n){border-right:none;}
+  }
+  .tb-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--ink-dim);
+    margin-bottom:6px;
+  }
+  .tb-value{
+    font-size:14px;
+    font-weight:500;
+  }
+  .status-dot{
+    display:inline-block;
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    margin-right:7px;
+    background:var(--led);
+    box-shadow:0 0 6px var(--led);
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-text{
+    max-width:64ch;
+    color:var(--ink);
+    font-size:16px;
+  }
+  .about-text strong{color:var(--trace);font-weight:600;}
+
+  /* ---------- SKILLS: resistor tags ---------- */
+  .skill-group{
+    margin-bottom:30px;
+  }
+  .skill-group-title{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--ink-dim);
+    margin-bottom:14px;
+  }
+  .tag-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px 18px;
+  }
+  .tag{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    position:relative;
+    padding:9px 16px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:3px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+  }
+  .tag::before, .tag::after{
+    content:"";
+    position:absolute;
+    top:50%;
+    width:12px;
+    height:1px;
+    background:var(--line);
+    transform:translateY(-50%);
+  }
+  .tag::before{left:-12px;}
+  .tag::after{right:-12px;}
+  .tag .led{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    flex-shrink:0;
+  }
+  .led-know{background:var(--led-green); box-shadow:0 0 5px var(--led-green);}
+  .led-learning{background:var(--led); box-shadow:0 0 5px var(--led);}
+  .led-planned{background:var(--led-gray);}
+  .legend{
+    display:flex;
+    flex-wrap:wrap;
+    gap:18px;
+    margin-top:26px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--ink-dim);
+  }
+  .legend span{display:flex; align-items:center; gap:7px;}
+  .legend .led{width:7px;height:7px;border-radius:50%;}
+
+  /* ---------- PROJECTS ---------- */
+  .modules{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+  }
+  @media (max-width:700px){
+    .modules{grid-template-columns:1fr;}
+  }
+  .module-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    padding:22px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .module-status{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .module-status .status-text{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--ink-dim);
+  }
+  .module-card h3{
+    margin:0;
+    font-family:'Space Mono', monospace;
+    font-size:19px;
+  }
+  .module-card p{
+    margin:0;
+    color:var(--ink-dim);
+    font-size:14.5px;
+  }
+  .component-list{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--ink-dim);
+    padding-top:8px;
+    border-top:1px dashed var(--line);
+  }
+  .component-list b{color:var(--ink);font-weight:500;}
+  .chip-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:2px;
+  }
+  .chip{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--trace);
+    border:1px solid var(--trace-dim);
+    padding:3px 9px;
+    border-radius:20px;
+  }
+
+  .module-card.empty{
+    border-style:dashed;
+    border-color:var(--line);
+    align-items:flex-start;
+    justify-content:center;
+    min-height:100%;
+  }
+  .module-card.empty h3{color:var(--ink-dim);}
+  .module-card.empty p{color:var(--led-gray);}
+
+  /* ---------- LEARNING PATH TIMELINE ---------- */
+  .timeline{
+    position:relative;
+    padding-left:34px;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:9px;
+    top:6px;
+    bottom:6px;
+    width:1px;
+    background:var(--trace-dim);
+  }
+  .t-item{
+    position:relative;
+    padding-bottom:34px;
+  }
+  .t-item:last-child{padding-bottom:0;}
+  .t-dot{
+    position:absolute;
+    left:-34px;
+    top:2px;
+    width:19px;
+    height:19px;
+    border-radius:50%;
+    background:var(--bg);
+    border:2px solid var(--led-gray);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .t-item.done .t-dot{border-color:var(--led-green);}
+  .t-item.active .t-dot{border-color:var(--led); box-shadow:0 0 8px var(--led);}
+  .t-dot::after{
+    content:"";
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--led-gray);
+  }
+  .t-item.done .t-dot::after{background:var(--led-green);}
+  .t-item.active .t-dot::after{background:var(--led);}
+  .t-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--ink-dim);
+    margin-bottom:4px;
+  }
+  .t-item.done .t-tag{color:var(--led-green);}
+  .t-item.active .t-tag{color:var(--led);}
+  .t-item h4{
+    margin:0 0 6px 0;
+    font-family:'Space Mono', monospace;
+    font-size:16px;
+  }
+  .t-item p{
+    margin:0;
+    color:var(--ink-dim);
+    font-size:14px;
+    max-width:56ch;
+  }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-card{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:20px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-left:3px solid var(--trace);
+    padding:20px 22px;
+    flex-wrap:wrap;
+  }
+  .edu-card h3{
+    margin:0 0 6px 0;
+    font-family:'Space Mono', monospace;
+    font-size:17px;
+  }
+  .edu-card p{margin:0; color:var(--ink-dim); font-size:14px;}
+  .edu-badge{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--led);
+    border:1px solid var(--led);
+    padding:5px 11px;
+    border-radius:20px;
+    white-space:nowrap;
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:14px;
+  }
+  @media (max-width:600px){
+    .contact-grid{grid-template-columns:1fr;}
+  }
+  .contact-card{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    padding:16px 18px;
+    text-decoration:none;
+    color:var(--ink);
+    transition:border-color .15s ease;
+  }
+  .contact-card:hover{border-color:var(--trace);}
+  .contact-icon{
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    border:1px solid var(--trace-dim);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--trace);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    flex-shrink:0;
+  }
+  .contact-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--ink-dim);
+    margin-bottom:2px;
+  }
+  .contact-value{font-size:14px;}
+
+  footer{
+    padding:34px 0 44px 0;
+    text-align:center;
+    color:var(--ink-dim);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="nav-brand">ARUN<span>.</span>KUMAR</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#path">Learning Path</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header id="top" class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Electrical Engineering &middot; Embedded Systems &middot; AI Automation</div>
+    <h1>Arun Kumar</h1>
+    <p class="tagline">Building toward embedded systems and AI-driven automation — one circuit, one line of code at a time.</p>
+
+    <div class="titleblock">
+      <div class="titleblock-grid">
+        <div class="tb-field">
+          <div class="tb-label">Drawn By</div>
+          <div class="tb-value">Arun Kumar</div>
+        </div>
+        <div class="tb-field">
+          <div class="tb-label">Institution</div>
+          <div class="tb-value">Govt. Polytechnic Sundernagar</div>
+        </div>
+        <div class="tb-field">
+          <div class="tb-label">Branch</div>
+          <div class="tb-value">Electrical Engineering</div>
+        </div>
+        <div class="tb-field">
+          <div class="tb-label">Semester</div>
+          <div class="tb-value">3rd &middot; 2nd Year</div>
+        </div>
+        <div class="tb-field">
+          <div class="tb-label">Rev.</div>
+          <div class="tb-value">A</div>
+        </div>
+        <div class="tb-field">
+          <div class="tb-label">Sheet</div>
+          <div class="tb-value">1 of 1</div>
+        </div>
+        <div class="tb-field">
+          <div class="tb-label">Status</div>
+          <div class="tb-value"><span class="status-dot"></span>In Progress</div>
+        </div>
+        <div class="tb-field">
+          <div class="tb-label">Focus</div>
+          <div class="tb-value">AI Automation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-label"><span class="idx">01</span><h2>About</h2><span class="rule"></span><span class="node"></span></div>
+    <p class="about-text">
+      I'm a 2nd-year Electrical Engineering student at <strong>Govt. Polytechnic Sundernagar</strong>, currently in my 3rd semester.
+      I'm a beginner learning <strong>embedded systems programming</strong>, <strong>Python</strong>, and <strong>AI automation</strong>,
+      with the goal of building smart, connected systems that bring hardware and intelligence together.
+      I already know how to work with AI tools day-to-day, and I'm picking up <strong>AutoCAD</strong> and <strong>MATLAB</strong> next
+      to round out my design and simulation skills.
+    </p>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-label"><span class="idx">02</span><h2>Skills</h2><span class="rule"></span><span class="node"></span></div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">Hardware</div>
+      <div class="tag-row">
+        <div class="tag"><span class="led led-know"></span>Arduino Uno</div>
+        <div class="tag"><span class="led led-know"></span>LDR &amp; Sensors</div>
+        <div class="tag"><span class="led led-know"></span>Breadboarding</div>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">Programming</div>
+      <div class="tag-row">
+        <div class="tag"><span class="led led-learning"></span>Embedded C</div>
+        <div class="tag"><span class="led led-learning"></span>Python</div>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">AI &amp; Automation</div>
+      <div class="tag-row">
+        <div class="tag"><span class="led led-know"></span>AI Tools (ChatGPT, Claude, etc.)</div>
+        <div class="tag"><span class="led led-learning"></span>AI Automation Concepts</div>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">Design &amp; Simulation</div>
+      <div class="tag-row">
+        <div class="tag"><span class="led led-planned"></span>AutoCAD</div>
+        <div class="tag"><span class="led led-planned"></span>MATLAB</div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span><span class="led led-know"></span>Know</span>
+      <span><span class="led led-learning"></span>Learning</span>
+      <span><span class="led led-planned"></span>Planned</span>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-label"><span class="idx">03</span><h2>Projects</h2><span class="rule"></span><span class="node"></span></div>
+
+    <div class="modules">
+      <div class="module-card">
+        <div class="module-status">
+          <span class="status-text"><span class="led led-know" style="display:inline-block;box-shadow:0 0 5px var(--led-green);"></span> Completed</span>
+        </div>
+        <h3>Automatic Street Light</h3>
+        <p>An automatic street lighting system that switches LEDs on at dusk and off at dawn, using a Light Dependent Resistor (LDR) to sense ambient light and an Arduino Uno to control the switching — a first hands-on step into sensor-based automation.</p>
+        <div class="component-list">
+          <b>Components:</b> Arduino Uno, LDR, Resistors, LED(s), Breadboard, Jumper Wires
+        </div>
+        <div class="chip-row">
+          <span class="chip">Arduino</span>
+          <span class="chip">Sensors</span>
+          <span class="chip">Automation</span>
+        </div>
+      </div>
+
+      <div class="module-card empty">
+        <div class="module-status">
+          <span class="status-text"><span class="led led-planned" style="display:inline-block;"></span> Open Slot</span>
+        </div>
+        <h3>Next Build</h3>
+        <p>This slot is open — a good next project could combine embedded programming with AI automation, like a sensor system that makes its own decisions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="path">
+  <div class="wrap">
+    <div class="section-label"><span class="idx">04</span><h2>Learning Path</h2><span class="rule"></span><span class="node"></span></div>
+
+    <div class="timeline">
+      <div class="t-item done">
+        <div class="t-dot"></div>
+        <div class="t-tag">Done</div>
+        <h4>Arduino &amp; Sensors</h4>
+        <p>Built the Automatic Street Light project using an LDR and Arduino Uno.</p>
+      </div>
+      <div class="t-item active">
+        <div class="t-dot"></div>
+        <div class="t-tag">In Progress</div>
+        <h4>Embedded Programming &amp; Python</h4>
+        <p>Learning embedded systems programming and Python fundamentals, while already comfortable using AI tools day-to-day.</p>
+      </div>
+      <div class="t-item">
+        <div class="t-dot"></div>
+        <div class="t-tag">Next</div>
+        <h4>Design &amp; Simulation Tools</h4>
+        <p>Starting AutoCAD for circuit/design work and MATLAB for simulation and analysis.</p>
+      </div>
+      <div class="t-item">
+        <div class="t-dot"></div>
+        <div class="t-tag">Goal</div>
+        <h4>AI-Driven Automation</h4>
+        <p>Combine embedded systems with AI automation to build smart, connected systems.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-label"><span class="idx">05</span><h2>Education</h2><span class="rule"></span><span class="node"></span></div>
+    <div class="edu-card">
+      <div>
+        <h3>Diploma in Electrical Engineering</h3>
+        <p>Govt. Polytechnic Sundernagar, Himachal Pradesh</p>
+      </div>
+      <div class="edu-badge">2nd Year &middot; Sem 3</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="section-label"><span class="idx">06</span><h2>Contact</h2><span class="rule"></span><span class="node"></span></div>
+
+    <!-- REPLACE-CONTACT: swap the href and text below with your real details -->
+    <div class="contact-grid">
+      <a class="contact-card" href="mailto:your.email@gmail.com">
+        <div class="contact-icon">@</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">your.email@gmail.com</div>
+        </div>
+      </a>
+      <a class="contact-card" href="tel:+910000000000">
+        <div class="contact-icon">&#9742;</div>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-value">+91 00000 00000</div>
+        </div>
+      </a>
+      <a class="contact-card" href="https://github.com/your-username" target="_blank" rel="noopener">
+        <div class="contact-icon">&lt;/&gt;</div>
+        <div>
+          <div class="contact-label">GitHub</div>
+          <div class="contact-value">github.com/your-username</div>
+        </div>
+      </a>
+      <a class="contact-card" href="https://linkedin.com/in/your-username" target="_blank" rel="noopener">
+        <div class="contact-icon">in</div>
+        <div>
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-value">linkedin.com/in/your-username</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  DRAWING NO. EE-2026-001 &middot; ARUN KUMAR PORTFOLIO &middot; REV. A
+</footer>
+
+</body>
+</html>
